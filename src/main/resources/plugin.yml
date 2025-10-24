@@ -1,0 +1,30 @@
+name: ItemValuer
+version: '${project.version}'
+main: com.f1shy312.itemvaluer.ItemValuer
+api-version: '1.20'
+author: Das_F1sHy312
+website: f1shy312.com
+description: A plugin that enriches inventory items with value, price, and rarity data from MySQL
+softdepend: [Vault]
+
+commands:
+  itemdb:
+    description: Manage the item database
+    usage: /<command> <view|set|add|reload|reset> [args]
+    permission: itemvaluer.admin
+  sell:
+    description: Sell items from your inventory
+    usage: /<command> <hand|all|item_name> [amount]
+    permission: itemvaluer.sell
+  sellall:
+    description: Sell all valuable items from your inventory
+    usage: /<command>
+    permission: itemvaluer.sell
+
+permissions:
+  itemvaluer.admin:
+    description: Allows access to all ItemValuer commands
+    default: op
+  itemvaluer.sell:
+    description: Allows players to sell items
+    default: true 

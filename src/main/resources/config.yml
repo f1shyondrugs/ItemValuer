@@ -1,0 +1,80 @@
+# ItemValuer Configuration File
+
+# Database Configuration
+database:
+  host: "localhost"
+  port: 3306
+  database: "fishy" 
+  username: "root"
+  password: "root"
+  table: "items"
+  
+# Connection Pool Settings
+connection-pool:
+  maximum-pool-size: 10
+  minimum-idle: 2
+  connection-timeout: 30000
+  idle-timeout: 600000
+  max-lifetime: 1800000
+
+# Plugin Settings
+settings:
+  # Display method for item information
+  # Options: "lore" (adds to item lore), "chat" (shows in chat), "actionbar" (shows above hotbar), "hover" (shows when hovering in inventory)
+  display-method: "lore"
+  
+  # Automatically populate database with vanilla items if empty
+  auto-populate-vanilla: true
+  
+  # Show welcome message when players join
+  show-welcome-message: true
+
+# Lore Configuration
+lore:
+  # Marker text that identifies ItemValuer lore (hidden from players)
+  marker: "§8[ItemValuer]"
+  
+  # Format for price line  
+  price-format: "§8» §bPrice: §f$%price%"
+  
+  # Format for rarity line (color is automatically applied)
+  rarity-format: "§8» %rarity_color%Rarity: §f%rarity%"
+  
+  # Add empty line before ItemValuer lore for separation
+  add-separator: true
+
+# Sell System Configuration
+sell:
+  # Enable sell commands
+  enabled: true
+  
+  # Minimum price for items to be sellable (items with price <= this value cannot be sold)
+  minimum-sellable-price: 0.01
+  
+  # Show detailed sell information
+  show-detailed-info: true
+  
+  # Sell price multiplier (if you want players to get less than the full database price)
+  # 1.0 = full price, 0.5 = 50% of database price, etc.
+  price-multiplier: 1.0
+  
+  # Title settings
+  titles:
+    # Enable titles when selling
+    enabled: true
+    
+    # Title duration (in ticks: 20 ticks = 1 second)
+    fade-in: 10      # Fade in time
+    stay: 60         # Stay time
+    fade-out: 20     # Fade out time
+    
+    # Title messages based on sale value
+    mega-sale: "§6§l🎉 MEGA SALE! 🎉"      # $10,000+
+    big-sale: "§e§l💎 BIG SALE! 💎"        # $1,000+
+    nice-sale: "§a§l💰 NICE SALE! 💰"      # $100+
+    good-sale: "§2§l🪙 SOLD! 🪙"           # $10+
+    small-sale: "§7§l✨ SOLD! ✨"          # Under $10
+    
+    # Special titles
+    sell-all: "§6§l💰 SOLD ALL! 💰"
+    evaluation: "§b§l📊 EVALUATED! 📊" 
